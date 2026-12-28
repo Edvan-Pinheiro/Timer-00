@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Tempo</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #1f1f1f;
+        background: linear-gradient(45deg, #090909, #151515);
+        background-image: url(o.svg);
+        background-size: cover;
+        color: #eee;
+        box-shadow: inset 0 0 100px #000;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+        background-color: #222;
+        border-radius: 30px;
+        max-width: 850px;
+        width: 100%;
+        border: 1px solid #333;
+        box-shadow: 0 0 20px #0009;
+    }
+
+    .timer {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .timer p {
+        font-size: 50px;
+        width: 5px;
+        margin-left: -10px;
+    }
+
+    input[type="number"] {
+        width: calc(33% - 10px);
+        height: 200px;
+        padding: 0;
+        font-size: 14.2em;
+        font-weight: bolder;
+        border: none;
+        color: #fff;
+        border-radius: 15px;
+        text-align: center;
+        background: url(fundo.jpg);
+        background-size: contain;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        font-size: 2em;
+        border-radius: 15px;
+        background-color: #1f1f1f;
+        box-shadow: inset 0 0 10px #0009;
+        border: none;
+        color: #fff;
+        padding: 15px;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    button {
+        padding: 15px 25px;
+        font-size: 2em;
+        cursor: pointer;
+        color: #fff;
+        background: linear-gradient(0deg, #401fc1, #0bf);
+        border: none;
+        border-radius: 15px;
+        margin-top: 20px;
+        transition: all 0.2s;
+        width: calc(50% - 10px);
+        user-select: none;
+    }
+
+    button:hover {
+        box-shadow: 0 0 20px #0bf9;
+        background: linear-gradient(0deg, #401fc1, #0bf);
+    }
+
+    button:disabled {
+        color: #777;
+        box-shadow: inset 0 0 10px #000;
+        background: linear-gradient(0deg, #333, #333);
+        cursor: not-allowed;
+    }
+
+    .progress-bar-container {
+        background-color: #333;
+        box-shadow: inset 0 0 10px #000;
+        border-radius: 50px;
+        overflow: hidden;
+        margin: 20px 0 0 0;
+        height: 30px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        border-radius: 50px;
+        box-shadow: 0 0 20px #FFE13E99;
+        background: linear-gradient(0deg, #F82B22, #FFE13E);
+        transition: width 1s;
+    }
+
+    zzzz {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        user-select: none;
+        margin: -5px -10px
+    }
+
+    z,
+    zz,
+    zzz {
+        margin: 3px;
+        border-radius: 50%;
+        display: inline-block;
+        color: #0000;
+        width: 10px;
+        height: 10px
+    }
+
+    z {
+        background: #f33
+    }
+
+    zz {
+        background: #fc2
+    }
+
+    zzz {
+        background: #5a2
+    }
+
+    /* Estilos do Modal */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0004;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        animation: fadeIn 0.5s forwards;
+        z-index: 999;
+    }
+
+    .modal-content {
+        background: #222;
+        border: 1px solid #fff;
+        box-shadow: 0 0 20px #0009;
+        padding: 20px;
+        max-width: 400px;
+        width: 90%;
+        border-radius: 30px;
+        text-align: center;
+        position: relative;
+        transform: scale(0.5);
+        animation: zoomIn 0.5s forwards;
+    }
+
+    .modal-button {
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: #fff;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes zoomIn {
+        from {
+            transform: scale(0.5);
+        }
+
+        to {
+            transform: scale(1);
+        }
+    }
+</style>
+
+<body>
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Aviso</h2><br>
+            <p>Por favor, preencha o título da atividade.</p>
+            <button id="closeModal" class="modal-button">OK</button>
+        </div>
+    </div>
+    <div class="container">
+        <zzzz>
+            <z>.</z>
+            <zz>.</zz>
+            <zzz>.</zzz><h1 style="margin-left:calc(50% - 85px);font-size:12px;opacity:0.3">Gestão de tempo</h1>
+        </zzzz><br>
+        <div class="timer">
+            <input type="number" id="hours" placeholder="Horas" min="0">
+            <p>:</p>
+            <input type="number" id="minutes" placeholder="Minutos" min="0" max="59">
+            <p>:</p>
+            <input type="number" id="seconds" placeholder="Segundos" min="0" max="59">
+        </div>
+        <p style="opacity:0.5">Tempo restante para a atividade de:</p>
+        <input type="text" id="titulo" placeholder="Nome da atividade planejada...">
+        <p style="opacity:0.5">Ultima atividade: <span id="history"></span>...</p>
+        <button id="startBtn" style="margin-right:10px">Iniciar</button>
+        <button id="resetBtn">Resetar</button>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+    <audio id="alarm" src="alarme.mp3"></audio>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const hoursInput = document.getElementById("hours");
+            const minutesInput = document.getElementById("minutes");
+            const secondsInput = document.getElementById("seconds");
+            const startBtn = document.getElementById("startBtn");
+            const resetBtn = document.getElementById("resetBtn");
+            const alarm = document.getElementById("alarm");
+            const titulo = document.getElementById("titulo");
+            const history = document.getElementById("history");
+            const progressBar = document.getElementById("progressBar");
+            const alertModal = document.getElementById("alertModal");
+            const closeModal = document.getElementById("closeModal");
+
+            function showModal() {
+                alertModal.style.display = "flex";
+                alertModal.classList.remove("fadeOut");
+                alertModal.classList.add("fadeIn");
+            }
+
+            function closeModalAnimation() {
+                alertModal.classList.remove("fadeIn");
+                alertModal.classList.add("fadeOut");
+                setTimeout(() => alertModal.style.display = "none");
+            }
+            closeModal.addEventListener("click", closeModalAnimation);
+            let countdown;
+            let totalSeconds;
+            let initialSeconds;
+            function updateDisplay() {
+                const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const secs = String(totalSeconds % 60).padStart(2, '0');
+                hoursInput.value = hrs;
+                minutesInput.value = mins;
+                secondsInput.value = secs;
+                const progress = ((initialSeconds - totalSeconds) / initialSeconds) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            function startCountdown() {
+                if (titulo.value.trim() === "") {
+                    showModal();
+                    return;
+                }
+
+                totalSeconds = parseInt(hoursInput.value) * 3600 +
+                    parseInt(minutesInput.value) * 60 +
+                    parseInt(secondsInput.value);
+                initialSeconds = totalSeconds;
+                if (totalSeconds <= 0) return;
+                startBtn.disabled = true;
+                resetBtn.disabled = false;
+                countdown = setInterval(() => {
+                    totalSeconds--;
+                    updateDisplay();
+                    if (totalSeconds <= 0) {
+                        clearInterval(countdown);
+                        alarm.play();
+                        speakCompletion();
+                        history.textContent = titulo.value;
+                        titulo.value = "";
+                    }
+                }, 1000);
+            }
+
+            function speakCompletion() {
+                const msg = new SpeechSynthesisUtterance(`Parabéns! Você terminou a atividade de ${titulo.value}. Vamos para à próxima?. Garanto que vai ser legal!`);
+                msg.lang = "pt-BR"; msg.pitch = 0; msg.rate = 2; window.speechSynthesis.speak(msg);
+            }
+
+            function resetCountdown() {
+                clearInterval(countdown);
+                totalSeconds = 0;
+                updateDisplay();
+                progressBar.style.width = '0%';
+                startBtn.disabled = false;
+                resetBtn.disabled = true;
+                alarm.pause();
+                alarm.currentTime = 0;
+            }
+
+            startBtn.addEventListener("click", startCountdown);
+            resetBtn.addEventListener("click", resetCountdown);
+            resetCountdown();
+        });
+    </script>
+</body>
+
+</html>
