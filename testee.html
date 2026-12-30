@@ -1,321 +1,345 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contador de Tempo com Agendamentos</title>
-</head>
-<style>
-    /* Variáveis de cores */
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timer 00 - Fila Simples</title>
+  <style>
     :root {
-        --bg-color: #121212;
-        --text-color: #e0e0e0;
-        --container-bg: #1e1e1e;
-        --highlight-color: #4a83ff;
-        --button-color: #3e41ff;
-        --button-hover: #3700b3;
-        --input-bg: #333;
-        --disabled-btn: #444;
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --container-bg: #1e1e1e;
+      --highlight-color: #4a83ff;
+      --button-color: #3e41ff;
+      --button-hover: #3700b3;
+      --input-bg: #333333;
+      --disabled-btn: #444444;
     }
 
-    /* Reset e configurações gerais */
     * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-        font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
     }
 
     .container {
-        text-align: center;
-        padding: 20px;
-        background-color: var(--container-bg);
-        border-radius: 30px;
-        max-width: 700px;
-        width: 100%;
+      text-align: center;
+      padding: 20px;
+      background-color: var(--container-bg);
+      border-radius: 24px;
+      max-width: 700px;
+      width: 100%;
     }
 
     .timer {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     input[type="number"] {
-        width: 33%;
-        padding: 15px;
-        font-size: 10em;
-        font-weight: bolder;
-        color: #fff;
-        background-color: var(--input-bg);
-        border: none;
-        border-radius: 15px;
-        text-align: center;
+      width: 33%;
+      padding: 12px;
+      font-size: clamp(2rem, 8vw, 6em);
+      font-weight: bolder;
+      color: #ffffff;
+      background-color: var(--input-bg);
+      border: 1px solid #444;
+      border-radius: 15px;
+      text-align: center;
     }
 
     input[type="text"] {
-        width: 100%;
-        font-size: 2em;
-        border-radius: 15px;
-        background-color: var(--input-bg);
-        border: none;
-        color: #fff;
-        padding: 15px;
-        text-align: center;
-        margin-bottom: 20px;
+      width: 100%;
+      font-size: clamp(1rem, 3.5vw, 1.8em);
+      border-radius: 14px;
+      background-color: var(--input-bg);
+      border: 1px solid #444;
+      color: #ffffff;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
 
     button {
-        padding: 15px 25px;
-        font-size: 2em;
-        cursor: pointer;
-        color: #fff;
-        background-color: var(--button-color);
-        border: none;
-        border-radius: 15px;
-        margin-top: 20px;
-        transition: background-color 0.3s;
+      padding: 12px 18px;
+      font-size: 1.05em;
+      cursor: pointer;
+      color: #ffffff;
+      background-color: var(--button-color);
+      border: none;
+      border-radius: 12px;
+      transition: background-color 0.2s;
     }
 
-    button:hover {
-        background-color: var(--button-hover);
+    button:hover:not(:disabled) {
+      background-color: var(--button-hover);
     }
 
     button:disabled {
-        color: var(--text-color);
-        background-color: var(--disabled-btn);
-        cursor: not-allowed;
+      color: #a1a1aa;
+      background-color: var(--disabled-btn);
+      cursor: not-allowed;
     }
 
     .progress-bar-container {
-        background-color: #333;
-        border-radius: 50px;
-        overflow: hidden;
-        margin: 20px 0;
-        height: 30px;
+      background-color: #333333;
+      border-radius: 50px;
+      overflow: hidden;
+      margin: 18px 0;
+      height: 24px;
     }
 
     .progress-bar {
-        height: 100%;
-        width: 0%;
-        border-radius: 50px;
-        background-color: var(--highlight-color);
-        transition: width 1s;
+      height: 100%;
+      width: 0%;
+      border-radius: 50px;
+      background-color: var(--highlight-color);
+      transition: width 0.3s;
     }
 
     .table-container {
-        margin-top: 20px;
+      margin-top: 14px;
+      overflow-x: auto;
     }
 
     table {
-        width: 100%;
-        background-color: var(--container-bg);
-        border-collapse: collapse;
+      width: 100%;
+      background-color: var(--container-bg);
+      border-collapse: collapse;
     }
 
     th, td {
-        padding: 10px;
-        border: 1px solid #444;
-        text-align: center;
+      padding: 10px;
+      border: 1px solid #444444;
+      text-align: center;
     }
 
-    /* Modal */
     .modal {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.8);
-        justify-content: center;
-        align-items: center;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
     }
 
     .modal-content {
-        background-color: var(--container-bg);
-        padding: 20px;
-        border-radius: 15px;
-        text-align: center;
-        width: 400px;
-        max-width: 80%;
+      background-color: var(--container-bg);
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      display: grid;
+      gap: 10px;
     }
 
     .modal input[type="number"], .modal input[type="text"] {
-        width: 100%;
-        padding: 10px;
-        font-size: 1.5em;
-        margin-bottom: 15px;
-        border-radius: 10px;
+      width: 100%;
+      padding: 10px;
+      font-size: 1.2em;
+      border-radius: 10px;
     }
-</style>
-
+  </style>
+</head>
 <body>
-    <div class="container">
-        <div class="timer">
-            <input type="number" id="hours" placeholder="Horas" min="0">
-            <input type="number" id="minutes" placeholder="Minutos" min="0" max="59">
-            <input type="number" id="seconds" placeholder="Segundos" min="0" max="59">
-        </div>
-        <input type="text" id="titulo" placeholder="Nome da atividade planejada...">
-        <button id="startBtn">Iniciar</button>
-        <button id="resetBtn">Resetar</button>
-        <button id="scheduleBtn">+</button>
-        <button id="startScheduledBtn">Iniciar Agendados</button>
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-        <div class="table-container">
-            <table id="scheduledTable">
-                <thead>
-                    <tr>
-                        <th>Título</th>
-                        <th>Tempo</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </div>
+  <div class="container">
+    <div class="timer">
+      <input type="number" id="hours" placeholder="Horas" min="0" value="0">
+      <input type="number" id="minutes" placeholder="Minutos" min="0" max="59" value="1">
+      <input type="number" id="seconds" placeholder="Segundos" min="0" max="59" value="0">
     </div>
-
-    <div class="modal" id="scheduleModal">
-        <div class="modal-content">
-            <input type="text" id="modalTitulo" placeholder="Título do Alarme">
-            <input type="number" id="modalHours" placeholder="Horas" min="0">
-            <input type="number" id="modalMinutes" placeholder="Minutos" min="0" max="59">
-            <input type="number" id="modalSeconds" placeholder="Segundos" min="0" max="59">
-            <button id="addScheduleBtn">Adicionar</button>
-        </div>
+    <input type="text" id="titulo" placeholder="Nome da atividade planejada...">
+    <div class="actions">
+      <button type="button" id="startBtn">Iniciar</button>
+      <button type="button" id="resetBtn">Resetar</button>
+      <button type="button" id="scheduleBtn">+</button>
+      <button type="button" id="startScheduledBtn">Iniciar Agendados</button>
     </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="table-container">
+      <table id="scheduledTable">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Tempo</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 
-    <audio id="alarm" src="alarme.mp3"></audio>
+  <div class="modal" id="scheduleModal">
+    <div class="modal-content">
+      <input type="text" id="modalTitulo" placeholder="Título do Alarme">
+      <input type="number" id="modalHours" placeholder="Horas" min="0" value="0">
+      <input type="number" id="modalMinutes" placeholder="Minutos" min="0" max="59" value="5">
+      <input type="number" id="modalSeconds" placeholder="Segundos" min="0" max="59" value="0">
+      <button type="button" id="addScheduleBtn">Adicionar</button>
+      <button type="button" id="cancelScheduleBtn">Cancelar</button>
+    </div>
+  </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const hoursInput = document.getElementById("hours");
-            const minutesInput = document.getElementById("minutes");
-            const secondsInput = document.getElementById("seconds");
-            const titulo = document.getElementById("titulo");
-            const startBtn = document.getElementById("startBtn");
-            const resetBtn = document.getElementById("resetBtn");
-            const scheduleBtn = document.getElementById("scheduleBtn");
-            const startScheduledBtn = document.getElementById("startScheduledBtn");
-            const scheduledTable = document.getElementById("scheduledTable").querySelector("tbody");
-            const scheduleModal = document.getElementById("scheduleModal");
-            const modalTitulo = document.getElementById("modalTitulo");
-            const modalHours = document.getElementById("modalHours");
-            const modalMinutes = document.getElementById("modalMinutes");
-            const modalSeconds = document.getElementById("modalSeconds");
-            const addScheduleBtn = document.getElementById("addScheduleBtn");
-            const progressBar = document.getElementById("progressBar");
-            const alarm = document.getElementById("alarm");
+  <audio id="alarm" src="alarme.mp3"></audio>
 
-            let countdown;
-            let totalSeconds;
-            let initialSeconds;
-            let scheduleQueue = [];
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var hoursInput = document.getElementById('hours');
+      var minutesInput = document.getElementById('minutes');
+      var secondsInput = document.getElementById('seconds');
+      var titulo = document.getElementById('titulo');
+      var startBtn = document.getElementById('startBtn');
+      var resetBtn = document.getElementById('resetBtn');
+      var scheduleBtn = document.getElementById('scheduleBtn');
+      var startScheduledBtn = document.getElementById('startScheduledBtn');
+      var scheduledTable = document.getElementById('scheduledTable').querySelector('tbody');
+      var scheduleModal = document.getElementById('scheduleModal');
+      var modalTitulo = document.getElementById('modalTitulo');
+      var modalHours = document.getElementById('modalHours');
+      var modalMinutes = document.getElementById('modalMinutes');
+      var modalSeconds = document.getElementById('modalSeconds');
+      var addScheduleBtn = document.getElementById('addScheduleBtn');
+      var cancelScheduleBtn = document.getElementById('cancelScheduleBtn');
+      var progressBar = document.getElementById('progressBar');
+      var alarm = document.getElementById('alarm');
 
-            function updateDisplay() {
-                const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-                const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-                const secs = String(totalSeconds % 60).padStart(2, '0');
-                hoursInput.value = hrs;
-                minutesInput.value = mins;
-                secondsInput.value = secs;
-                progressBar.style.width = `${((initialSeconds - totalSeconds) / initialSeconds) * 100}%`;
+      var countdown = null;
+      var totalSeconds = 60;
+      var initialSeconds = 60;
+      var scheduleQueue = [];
+
+      function toInt(v, maxV) {
+        var n = parseInt(String(v || '0'), 10);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        if (typeof maxV === 'number') {
+          if (n > maxV) return maxV;
+        }
+        return n;
+      }
+
+      function updateDisplay() {
+        var hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        var mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        var secs = String(totalSeconds % 60).padStart(2, '0');
+        hoursInput.value = hrs;
+        minutesInput.value = mins;
+        secondsInput.value = secs;
+        var pct = initialSeconds > 0 ? ((initialSeconds - totalSeconds) / initialSeconds) * 100 : 0;
+        progressBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+
+      function startCountdown(title) {
+        totalSeconds = (toInt(hoursInput.value, 99) * 3600) + (toInt(minutesInput.value, 59) * 60) + toInt(secondsInput.value, 59);
+        initialSeconds = totalSeconds;
+        titulo.value = title || titulo.value;
+        if (totalSeconds <= 0) return;
+
+        clearInterval(countdown);
+        startBtn.disabled = true;
+        resetBtn.disabled = false;
+
+        countdown = setInterval(function () {
+          totalSeconds -= 1;
+          updateDisplay();
+          if (totalSeconds <= 0) {
+            clearInterval(countdown);
+            try { alarm.play().catch(function () {}); } catch (e) {}
+            scheduleQueue.shift();
+            updateTable();
+            if (scheduleQueue.length > 0) {
+              var nextItem = scheduleQueue[0];
+              setCountdown(nextItem.time);
+              startCountdown(nextItem.title);
+            } else {
+              startBtn.disabled = false;
             }
+          }
+        }, 1000);
+      }
 
-            function startCountdown(title) {
-                totalSeconds = parseInt(hoursInput.value) * 3600 +
-                               parseInt(minutesInput.value) * 60 +
-                               parseInt(secondsInput.value);
-                initialSeconds = totalSeconds;
-                titulo.value = title || titulo.value;
+      function updateTable() {
+        scheduledTable.innerHTML = '';
+        for (var i = 0; i < scheduleQueue.length; i++) {
+          var row = document.createElement('tr');
+          var tdTitle = document.createElement('td');
+          var tdTime = document.createElement('td');
+          tdTitle.textContent = scheduleQueue[i].title;
+          tdTime.textContent = scheduleQueue[i].time;
+          row.appendChild(tdTitle);
+          row.appendChild(tdTime);
+          scheduledTable.appendChild(row);
+        }
+      }
 
-                if (totalSeconds <= 0) return;
+      function setCountdown(time) {
+        var parts = String(time).split(':');
+        hoursInput.value = parts[0] || '00';
+        minutesInput.value = parts[1] || '00';
+        secondsInput.value = parts[2] || '00';
+      }
 
-                startBtn.disabled = true;
-                resetBtn.disabled = false;
+      startBtn.addEventListener('click', function () { startCountdown(); });
+      resetBtn.addEventListener('click', function () {
+        clearInterval(countdown);
+        totalSeconds = 0;
+        initialSeconds = 0;
+        updateDisplay();
+        startBtn.disabled = false;
+      });
 
-                countdown = setInterval(() => {
-                    totalSeconds--;
-                    updateDisplay();
+      scheduleBtn.addEventListener('click', function () {
+        modalTitulo.value = '';
+        modalHours.value = 0;
+        modalMinutes.value = 5;
+        modalSeconds.value = 0;
+        scheduleModal.style.display = 'flex';
+      });
 
-                    if (totalSeconds <= 0) {
-                        clearInterval(countdown);
-                        alarm.play();
-                        scheduleQueue.shift();
-                        updateTable();
-                        if (scheduleQueue.length) {
-                            const {title, time} = scheduleQueue[0];
-                            setCountdown(time);
-                            startCountdown(title);
-                        } else {
-                            startBtn.disabled = false;
-                        }
-                    }
-                }, 1000);
-            }
+      cancelScheduleBtn.addEventListener('click', function () {
+        scheduleModal.style.display = 'none';
+      });
 
-            function updateTable() {
-                scheduledTable.innerHTML = "";
-                scheduleQueue.forEach(({ title, time }) => {
-                    const row = document.createElement("tr");
-                    row.innerHTML = `<td>${title}</td><td>${time}</td>`;
-                    scheduledTable.appendChild(row);
-                });
-            }
+      addScheduleBtn.addEventListener('click', function () {
+        var safeTitle = (modalTitulo.value || '').trim() || 'Atividade agendada';
+        var h = String(toInt(modalHours.value, 99)).padStart(2, '0');
+        var m = String(toInt(modalMinutes.value, 59)).padStart(2, '0');
+        var s = String(toInt(modalSeconds.value, 59)).padStart(2, '0');
+        scheduleQueue.push({ title: safeTitle, time: h + ':' + m + ':' + s });
+        updateTable();
+        scheduleModal.style.display = 'none';
+      });
 
-            function setCountdown(time) {
-                const [hrs, mins, secs] = time.split(":").map(Number);
-                hoursInput.value = hrs;
-                minutesInput.value = mins;
-                secondsInput.value = secs;
-            }
-
-            startBtn.addEventListener("click", () => startCountdown());
-            resetBtn.addEventListener("click", () => {
-                clearInterval(countdown);
-                totalSeconds = 0;
-                updateDisplay();
-                startBtn.disabled = false;
-            });
-
-            scheduleBtn.addEventListener("click", () => {
-                modalTitulo.value = "";
-                modalHours.value = 0;
-                modalMinutes.value = 0;
-                modalSeconds.value = 0;
-                scheduleModal.style.display = "flex";
-            });
-
-            addScheduleBtn.addEventListener("click", () => {
-                const title = modalTitulo.value;
-                const time = `${modalHours.value.padStart(2, '0')}:${modalMinutes.value.padStart(2, '0')}:${modalSeconds.value.padStart(2, '0')}`;
-                scheduleQueue.push({ title, time });
-                updateTable();
-                scheduleModal.style.display = "none";
-            });
-
-            startScheduledBtn.addEventListener("click", () => {
-                if (scheduleQueue.length) {
-                    const {title, time} = scheduleQueue[0];
-                    setCountdown(time);
-                    startCountdown(title);
-                }
-            });
-        });
-    </script>
+      startScheduledBtn.addEventListener('click', function () {
+        if (scheduleQueue.length > 0) {
+          var item = scheduleQueue[0];
+          setCountdown(item.time);
+          startCountdown(item.title);
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>
